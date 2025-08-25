@@ -19,8 +19,6 @@ services:
     restart: unless-stopped
     volumes:
       - html:/var/www/html
-      - stuff:/stuff
-      - transfer:/transfer
 
   cron:
     build: ./nextcloud
@@ -83,20 +81,6 @@ services:
 volumes:
   html:
     driver: local
-    driver_opts:
-      type: xfs
-      o: discard
-      device: /dev/disk/by-uuid/76cf962c-9dfc-4d21-b4cb-b84c8b8d14ea
 
   postgres:
     driver: local
-    driver_opts:
-      type: xfs
-      o: discard
-      device: /dev/disk/by-uuid/b191a550-2634-424a-b95c-8dd6a5a91ed1
-
-  stuff:
-    external: true
-
-  transfer:
-    external: true
