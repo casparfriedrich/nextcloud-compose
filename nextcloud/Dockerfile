@@ -1,9 +1,10 @@
-FROM nextcloud:33.0
+FROM nextcloud:34.0
 
 RUN ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/localtime
 
 RUN apt-get -y update && \
     apt-get -y install \
+        convmv \
         ffmpeg \
         imagemagick \
         inotify-tools \

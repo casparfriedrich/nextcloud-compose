@@ -19,13 +19,13 @@ services:
     hostname: app
     ports:
       - "8080:80"
-    runtime: nvidia
-    gpus: all
     restart: unless-stopped
     volumes:
       - html:/var/www/html
       - stuff:/stuff
       - stuff2:/stuff2
+      - jdownloader:/jdownloader
+      - transfer:/transfer
 
   cron:
     build: ./nextcloud
@@ -91,25 +91,23 @@ volumes:
     driver_opts:
       type: xfs
       o: discard
-      device: /dev/disk/by-partuuid/59e25628-7b11-4416-a741-e419ace921e0
+      device: /dev/disk/by-uuid/76cf962c-9dfc-4d21-b4cb-b84c8b8d14ea
 
   postgres:
     driver: local
     driver_opts:
       type: xfs
       o: discard
-      device: /dev/disk/by-uuid/7482e9df-e12c-4e9d-b2bd-169ce4c41ec9
+      device: /dev/disk/by-uuid/5ac6d1e0-a943-461e-aa03-5832c94b0cf5
 
   stuff:
-    driver: local
-    driver_opts:
-      type: nfs
-      o: addr=192.168.178.112,vers=4.2,nconnect=16,noatime,nodiratime,fsc,async
-      device: :/mnt/pool-0/stuff
+    external: true
 
   stuff2:
-    driver: local
-    driver_opts:
-      type: nfs
-      o: addr=192.168.178.141,vers=4.2,nconnect=16,noatime,nodiratime,fsc,async
-      device: :/mnt/pool-0/stuff
+    external: true
+
+  jdownloader:
+    external: true
+
+  transfer:
+    external: true
