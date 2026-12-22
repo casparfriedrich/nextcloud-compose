@@ -23,8 +23,6 @@ services:
     volumes:
       - html:/var/www/html
       - stuff:/stuff
-      - stuff2:/stuff2
-      - jdownloader:/jdownloader
       - transfer:/transfer
 
   cron:
@@ -101,12 +99,6 @@ volumes:
       device: /dev/disk/by-uuid/5ac6d1e0-a943-461e-aa03-5832c94b0cf5
 
   stuff:
-    external: true
-
-  stuff2:
-    external: true
-
-  jdownloader:
     external: true
 
   transfer:
