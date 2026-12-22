@@ -55,7 +55,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: docker.io/redis:8.12
+    image: docker.io/redis:8
     healthcheck:
       test: redis-cli ping || exit 1
       start_period: 30s
@@ -66,7 +66,7 @@ services:
       - /data
 
   postgres:
-    image: docker.io/postgres:19.0
+    image: docker.io/postgres:18
     environment:
       - POSTGRES_USER=nextcloud
       - POSTGRES_PASSWORD=nextcloud
@@ -96,7 +96,7 @@ volumes:
     driver_opts:
       type: xfs
       o: discard
-      device: /dev/disk/by-uuid/95bbd5d0-925f-406c-9a74-0ced667bc340
+      device: /dev/disk/by-uuid/b191a550-2634-424a-b95c-8dd6a5a91ed1
 
   stuff:
     external: true
