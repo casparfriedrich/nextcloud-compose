@@ -1,4 +1,4 @@
-FROM nextcloud:35.0
+FROM docker.io/nextcloud:35.0
 
 RUN ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/localtime
 
