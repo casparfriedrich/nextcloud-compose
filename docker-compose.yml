@@ -78,7 +78,7 @@ services:
       timeout: 5s
     restart: unless-stopped
     volumes:
-      - postgres:/var/lib/postgresql/data
+      - postgres:/var/lib/postgresql
     tmpfs:
       - /docker-entrypoint-preinitdb.d
       - /docker-entrypoint-initdb.d
@@ -96,7 +96,7 @@ volumes:
     driver_opts:
       type: xfs
       o: discard
-      device: /dev/disk/by-uuid/5ac6d1e0-a943-461e-aa03-5832c94b0cf5
+      device: /dev/disk/by-uuid/4915a8d8-3d3f-430c-a561-4e61ff3a7bea
 
   stuff:
     external: true
