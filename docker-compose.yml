@@ -96,7 +96,7 @@ volumes:
     driver_opts:
       type: xfs
       o: discard
-      device: /dev/disk/by-uuid/4915a8d8-3d3f-430c-a561-4e61ff3a7bea
+      device: /dev/disk/by-uuid/95bbd5d0-925f-406c-9a74-0ced667bc340
 
   stuff:
     external: true
