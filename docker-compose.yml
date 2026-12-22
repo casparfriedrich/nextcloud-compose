@@ -67,6 +67,8 @@ services:
 
   postgres:
     image: docker.io/postgres:18
+    security_opt:
+      - seccomp:unconfined
     environment:
       - POSTGRES_USER=nextcloud
       - POSTGRES_PASSWORD=nextcloud
