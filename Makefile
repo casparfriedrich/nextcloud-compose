@@ -1,6 +1,4 @@
-PGUSER ?= nextcloud
-PGPASSWORD ?= nextcloud
-PGDATABASE ?= nextcloud
+include .env
 
 .PHONY: all up down build pull logs app_shell pg_dump pg_restore scan_stuff scan_transfer
 

@@ -6,11 +6,8 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
-    environment:
-      - APACHE_BODY_LIMIT=0
-      - PHP_MEMORY_LIMIT=1G
-      - PHP_UPLOAD_LIMIT=16G
-      - PHP_OPCACHE_MEMORY_CONSUMPTION=1024
+    env_file:
+      - .env
     # healthcheck:
     #  test: curl -sSfL http://localhost/status.php | jq -e '(.installed==true) and (.maintenance==false) and (.needsDbUpgrade==false)' || exit 1
     #  start_period: 30s
@@ -40,8 +37,8 @@ services:
     # depends_on:
     #   app:
     #     condition: service_healthy
-    environment:
-      - NEXTCLOUD_URL=http://app
+    env_file:
+      - .env
     entrypoint: ["/var/www/html/custom_apps/notify_push/bin/x86_64/notify_push", "/var/www/html/config/config.php"]
     ports:
       - "7867:7867"
@@ -69,10 +66,8 @@ services:
     image: docker.io/postgres:18
     security_opt:
       - seccomp:unconfined
-    environment:
-      - POSTGRES_USER=nextcloud
-      - POSTGRES_PASSWORD=nextcloud
-      - POSTGRES_DB=nextcloud
+    env_file:
+      - .env
     healthcheck:
       test: pg_isready -U nextcloud || exit 1
       start_period: 30s
