@@ -24,11 +24,10 @@ logs:
 shell:
 	exec docker compose exec app bash
 
-db_dump:
+pg_dump:
 	docker compose exec -T -e PGUSER=${PGUSER} -e PGPASSWORD=${PGPASSWORD} postgres pg_dump -Fc ${PGDATABASE} > ${PGDATABASE}.sql
 
-db_restore:
-	# docker compose exec -T -e PGUSER=${PGUSER} -e PGPASSWORD=${PGPASSWORD} postgres psql < ${PGDATABASE}.sql
+pg_restore:
 	docker compose exec -T -e PGUSER=${PGUSER} -e PGPASSWORD=${PGPASSWORD} postgres pg_restore -Fc < ${PGDATABASE}.sql
 
 scan_stuff:
