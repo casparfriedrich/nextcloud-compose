@@ -1,5 +1,6 @@
 PGUSER ?= nextcloud
 PGPASSWORD ?= nextcloud
+PGDATABASE ?= nextcloud
 
 .PHONY: all up down build pull logs shell pg_dump scan_stuff scan_transfer
 
@@ -23,11 +24,12 @@ logs:
 shell:
 	exec docker compose exec app bash
 
-database_dump:
-	docker compose exec -T -e PGUSER=${PGUSER} -e PGPASSWORD=${PGPASSWORD} postgres pg_dump nextcloud > nextcloud.sql
+db_dump:
+	docker compose exec -T -e PGUSER=${PGUSER} -e PGPASSWORD=${PGPASSWORD} postgres pg_dump -Fc ${PGDATABASE} > ${PGDATABASE}.sql
 
-database_restore:
-	docker compose exec -T -e PGUSER=${PGUSER} -e PGPASSWORD=${PGPASSWORD} postgres psql < nextcloud.sql
+db_restore:
+	# docker compose exec -T -e PGUSER=${PGUSER} -e PGPASSWORD=${PGPASSWORD} postgres psql < ${PGDATABASE}.sql
+	docker compose exec -T -e PGUSER=${PGUSER} -e PGPASSWORD=${PGPASSWORD} postgres pg_restore -Fc < ${PGDATABASE}.sql
 
 scan_stuff:
 	./occ.sh files_external:scan 43
